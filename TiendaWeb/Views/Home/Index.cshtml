@@ -1,0 +1,70 @@
+﻿@model List<TiendaWeb.Models.Producto>
+@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="text-center mb-5">
+    <h1 class="display-4">
+        <i class="fas fa-store text-primary"></i> 
+        Bienvenido al Sistema de Ventas
+    </h1>
+    <p class="lead">Gestiona tus productos, clientes y ventas de forma facil</p>
+</div>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-warning">
+        <i class="fas fa-exclamation-triangle"></i> @ViewBag.Error
+    </div>
+}
+
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <i class="fas fa-box fa-3x text-primary mb-3"></i>
+                <h5 class="card-title">Productos</h5>
+                <p class="card-text">@Model.Count productos disponibles</p>
+                <a href="/Productos" class="btn btn-primary">Ver Productos</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <i class="fas fa-cart-plus fa-3x text-success mb-3"></i>
+                <h5 class="card-title">Nueva Venta</h5>
+                <p class="card-text">Registra una nueva venta</p>
+                <a href="/Ventas/Crear" class="btn btn-success">Crear Venta</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <i class="fas fa-history fa-3x text-info mb-3"></i>
+                <h5 class="card-title">Historial</h5>
+                <p class="card-text">Consulta ventas anteriores</p>
+                <a href="/Ventas/Historial" class="btn btn-info text-white">Ver Historial</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h3 class="mb-3">Productos Destacados</h3>
+<div class="row">
+    @foreach (var producto in Model.Take(8))
+    {
+        <div class="col-md-3 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <h6>@producto.Nombre</h6>
+                    <p class="text-primary mb-1"><strong>Q @producto.Precio.ToString("F2")</strong></p>
+                    <small class="text-muted">Stock: @producto.Stock</small>
+                </div>
+            </div>
+        </div>
+    }
+</div>

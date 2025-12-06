@@ -1,0 +1,72 @@
+@model TiendaWeb.Models.ViewModels.HistorialClienteViewModel
+@{
+    ViewData["Title"] = "Historial de Ventas";
+}
+
+<h2 class="mb-4"><i class="fas fa-history"></i> Historial de Ventas por Cliente</h2>
+
+<form method="get" class="mb-4">
+    <div class="row">
+        <div class="col-md-8">
+            <select name="clienteId" class="form-select" onchange="this.form.submit()">
+                <option value="">-- Seleccione un cliente --</option>
+                @foreach (var cliente in ViewBag.Clientes)
+                {
+                    <option value="@cliente.Id" selected="@(Model?.Cliente?.Id == cliente.Id ? "selected" : null)">
+                        @cliente.Nombre (@cliente.Email)
+                    </option>
+                }
+            </select>
+        </div>
+        <div class="col-md-4">
+            <a href="/Ventas" class="btn btn-primary w-100">
+                <i class="fas fa-list"></i> Ver Todas las Ventas
+            </a>
+        </div>
+    </div>
+</form>
+
+@if (Model != null && Model.Cliente != null)
+{
+    <div class="alert alert-info">
+        <h5>@Model.Cliente.Nombre</h5>
+        <p class="mb-0">
+            <strong>Total de compras:</strong> @Model.NumeroCompras | 
+            <strong>Total gastado:</strong> Q @Model.TotalCompras.ToString("F2")
+        </p>
+    </div>
+    
+    @if (Model.Ventas != null && Model.Ventas.Count > 0)
+    {
+        @foreach (var venta in Model.Ventas)
+        {
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h5>Venta #@venta.VentaId</h5>
+                    <p class="text-muted">@venta.Fecha.ToString("dd/MM/yyyy HH:mm")</p>
+                    <ul>
+                        @foreach (var detalle in venta.Detalles)
+                        {
+                            <li>@detalle.Producto - @detalle.Cantidad x Q @detalle.PrecioUnitario.ToString("F2") = Q @detalle.Subtotal.ToString("F2")</li>
+                        }
+                    </ul>
+                    <hr>
+                    <h5 class="text-success">Total: Q @venta.Total.ToString("F2")</h5>
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="alert alert-warning">
+            <i class="fas fa-info-circle"></i> Este cliente no tiene compras registradas.
+        </div>
+    }
+}
+else if (TempData["Error"] == null)
+{
+    <div class="text-center py-5">
+        <i class="fas fa-user-circle fa-4x text-muted mb-3"></i>
+        <h5>Seleccione un cliente para ver su historial</h5>
+    </div>
+}
